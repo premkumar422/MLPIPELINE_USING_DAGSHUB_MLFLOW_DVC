@@ -1,0 +1,7 @@
+preprocess:
+  input: data/raw/diabetes.csv
+  output: data/processed/diabetes.csv
+
+train:
+  data: data/processed/data.csv
+  model: models/model.pkl
