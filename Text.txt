@@ -1,2 +1,24 @@
 Cloned repository from dagshub
 created proj structure .venv,src,params.yaml,data
+Implemented training, preprocessing and evaluating functions seperately
+By using dvc we gonna track all these pipelines
+dvc init
+first track raw data 
+dvc add data/raw/diabetes.csv
+git add data/raw/diabetes.csv.dvc
+
+Inorder to combine into one pipeline we use dvc stage .
+
+dvc stage add -n preprocess -p preprocess.input,preprocess.output -d src/preprocess.py -d data/raw/diabetes.csv -o data/processed/diabetes.csv python src/preprocess.py
+
+to reproduce do dvc repro
+
+
+for training we use 
+
+dvc stage add -n train -p train.data,train.model,train.random_state,train.n_estimators,train.max_depth -d src/train.py -d data/processed/diabetes.csv -o models/model.pkl python src/train.py
+
+for evaluating
+
+dvc stage add -n evaluate -d src/evaluate.py -d models/model.pkl -d data/processed/diabetes.csv python src/evaluate.py
+
